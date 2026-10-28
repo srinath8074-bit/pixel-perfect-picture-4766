@@ -62,10 +62,10 @@ export function Gallery() {
       </div>
       <AnimatePresence>
         {idx !== null && (
-          <motion.div role="dialog" aria-modal="true" aria-label={photos[idx].alt} className="fixed inset-0 z-50 flex items-center justify-center bg-evergreen/95 p-4"
+          <motion.div role="dialog" aria-modal="true" aria-label={photos[idx]!.alt} className="fixed inset-0 z-50 flex items-center justify-center bg-evergreen/95 p-4"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIdx(null)}
             onPanEnd={(_, info) => { if (Math.abs(info.offset.x) > 60) go(info.offset.x < 0 ? 1 : -1); }}>
-            <motion.img key={idx} src={photos[idx].src} alt={photos[idx].alt} className="max-h-[85vh] max-w-full object-contain"
+            <motion.img key={idx} src={photos[idx]!.src} alt={photos[idx]!.alt} className="max-h-[85vh] max-w-full object-contain"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} onClick={(e) => e.stopPropagation()} />
             <button autoFocus aria-label="Close" onClick={() => setIdx(null)} className="absolute right-4 top-4 grid h-11 w-11 place-items-center text-ivory"><X /></button>
             <button aria-label="Previous image" onClick={(e) => { e.stopPropagation(); go(-1); }} className="absolute left-2 grid h-12 w-12 place-items-center text-ivory"><ChevronLeft /></button>
