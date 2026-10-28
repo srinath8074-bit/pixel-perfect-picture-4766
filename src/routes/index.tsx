@@ -1,24 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/Hero";
+import { Highlights } from "@/components/Highlights";
+import { MenuSection } from "@/components/MenuSection";
+import { StorySection, ReviewsSection, LocationSection, OrderBand } from "@/components/Sections";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Parivaar Restaurant Radhika — Biryani in AS Rao Nagar, Secunderabad" },
+      { name: "description", content: "Biryani and Indian family dining in AS Rao Nagar, Secunderabad. Dine-in, takeaway and delivery. Call +91 40 2713 9999." },
+      { property: "og:title", content: "Parivaar Restaurant Radhika — Biryani in AS Rao Nagar" },
+      { property: "og:description", content: "Where every meal brings us together. Dine-in, takeaway and delivery in Secunderabad." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <Highlights />
+      <MenuSection limit={3} />
+      <StorySection />
+      <ReviewsSection />
+      <LocationSection />
+      <OrderBand />
+    </main>
   );
 }
